@@ -598,7 +598,15 @@ FLAIL.backgrounds = {
     { key: "5", label: "Human street performer who dazzles audiences and picks their pockets with equal prowess.",
       perk: "Start with Pick Pocket talent (Cutthroat)." },
     { key: "6", label: "Human musical prodigy raised in an aristocratic milieu who fled home for a more exciting lifestyle.",
-      perk: "Start with +50 coins and a family heirloom." }
+      perk: "Start with +50 coins and a family heirloom." },
+    { key: "7", label: "Wood elf musician banished from their community for playing war chants at a royal wedding.",
+      perk: "When Witness Me! triggers, all adversaries must make a Morale save." },
+    { key: "8", label: "Human royal heir who fled an arranged marriage with the court jester's help.",
+      perk: "Start with Disguise talent (Cutthroat) and a crown of choice (Unique Item)." },
+    { key: "9", label: "Dwarf tavern musician who spent more time settling brawls than playing requests.",
+      perk: "Start with Iron Fist combat talent (Warrior)." },
+    { key: "10", label: "Halfling troubadour accustomed to prestigious audiences, very picky about where to perform.",
+      perk: "May reroll once on the instrument table if the venue, acoustics or audience are of high quality." }
   ],
   boneWhisperer: [
     { key: "1", label: "Human plague doctor accidentally possessed by a Lich, yet to reveal itself.",
@@ -612,7 +620,15 @@ FLAIL.backgrounds = {
     { key: "5", label: "Human gravedigger that saw one too many undead and eventually bonded with them.",
       perk: "May summon their Undead Puppet at any time once per day." },
     { key: "6", label: "Shaman who took their life after an apocalyptic vision, but was resurrected by a superior being.",
-      perk: "Add +1 max spirit at each level." }
+      perk: "Add +1 max spirit at each level." },
+    { key: "7", label: "Human child who learned the dark arts from a tutor their parents could neither see nor hear.",
+      perk: "May ask two questions per corpse when using Speak with the Dead." },
+    { key: "8", label: "Human cemetery keeper who learned forgotten tongues from the dead buried in their care.",
+      perk: "Start with Read Languages talent (Cutthroat)." },
+    { key: "9", label: "Elf stablekeeper who learned the dark arts to keep a dying royal stud farm in business.",
+      perk: "Start with a mangy skeletal horse that requires neither food nor rest." },
+    { key: "10", label: "Human embalmer who learned forbidden rites from scrolls found inside a royal mummy.",
+      perk: "May perform Lay on Hands (Cleric) once per day." }
   ],
   cleric: [
     { key: "1", label: "Human sacristan whose temple was purged by the king after a fraudulent succession.",
@@ -626,7 +642,15 @@ FLAIL.backgrounds = {
     { key: "5", label: "Human shipped to a temple by his mother after she witnessed a supposed miracle.",
       perk: "Start with -1 LUCK; ignore first 6 when performing a Miracle Call." },
     { key: "6", label: "Human warrior who turned pious after a divine apparition revealed a secret atop a tree.",
-      perk: "Start with one basic combat talent of choice (Warrior)." }
+      perk: "Start with one basic combat talent of choice (Warrior)." },
+    { key: "7", label: "Human novice who fled a secluded temple after being selected as its next sacrificial offering.",
+      perk: "Start with Sneak Silently talent (Cutthroat) and +1 LUCK." },
+    { key: "8", label: "Elf street preacher expelled from a temple for attracting larger crowds than its high priest.",
+      perk: "Start with +1 CHA; advantage in CHA saves involving persuasion." },
+    { key: "9", label: "Halfling cook who joined a religious order after receiving a divine revelation inside a bread oven.",
+      perk: "Once per session, may turn one grub card into three." },
+    { key: "10", label: "Human child of rival priests who each secretly taught them the other's forbidden prayers.",
+      perk: "Take two religions of choice; each failed prayer increases fumble range by 2 (instead of 1)." }
   ],
   cutthroat: [
     { key: "1", label: "Son of a deceased human clockmaker, raised by a thieving guild for their innate talents.",
@@ -640,7 +664,15 @@ FLAIL.backgrounds = {
     { key: "5", label: "Loyal gnome, once royal dragon egg tamer, now falsely accused of regicide.",
       perk: "Start with a dragon egg and The Dragon Skull (see page 107)." },
     { key: "6", label: "Human pirate whose crew was cursed to undeath, seeking a way to break the spell.",
-      perk: "Start with +2d20 coins and a monkey familiar." }
+      perk: "Start with +2d20 coins and a monkey familiar." },
+    { key: "7", label: "Halfling convict who escaped a royal prison through a drain built to keep the rats out.",
+      perk: "Advantage in DEX saves to squeeze through narrow openings." },
+    { key: "8", label: "Gnome pawnbroker who fled town after selling the mayor's stolen jewellery back to his wife.",
+      perk: "Start with Appraise talent (Cutthroat) and a random amulet (Unique Item)." },
+    { key: "9", label: "Human poison-taster blamed for the queen's death, now hunting the vanished cook.",
+      perk: "Immune to poison." },
+    { key: "10", label: "Dwarf burglar who inherited their master's notebooks after a poorly planned final robbery.",
+      perk: "Start with +1 INT." }
   ],
   druid: [
     { key: "1", label: "Human raised by a feral wolf pack in the remote Pinecone Peaks.",
@@ -654,7 +686,15 @@ FLAIL.backgrounds = {
     { key: "5", label: "Elf mushroom-picker marked by a forest fey that etched mysterious tattoos on them.",
       perk: "Tattoos glow faintly in the presence of unknown magic items." },
     { key: "6", label: "Dryad masquerading as human to escape a dying forest, seeking to revive it.",
-      perk: "May stand still and camouflage as plant at will." }
+      perk: "May stand still and camouflage as plant at will." },
+    { key: "7", label: "Dwarf beast-keeper who freed the animals of a royal fighting pit and fled with them.",
+      perk: "Start with two animal companions instead of one." },
+    { key: "8", label: "Human hunter cursed by a witch after killing her wolf.",
+      perk: "May only shapeshift at night; gain +2 DMG in beast shape." },
+    { key: "9", label: "Gnome beekeeper who ate enchanted honey and has coughed up bees ever since.",
+      perk: "May release a swarm once per day (treat as summoning an ally Locust Swarm)." },
+    { key: "10", label: "Human shepherd raised among mountain goats after being abandoned on a hillside.",
+      perk: "May climb steep rock faces without tools or rolling." }
   ],
   tinkerer: [
     { key: "1", label: "Gnome inventor that fled Ingenious Point due to a contraption gone horribly wrong.",
@@ -668,7 +708,15 @@ FLAIL.backgrounds = {
     { key: "5", label: "Former bard gnome who lost their voice and built a construct to communicate.",
       perk: "The construct starts with speech and a built-in bard instrument of choice." },
     { key: "6", label: "Halfling smith that was struck by lightning, awakening in them a talent for invention.",
-      perk: "Start with Buzzing Volt (see page 102); take half damage from electrical sources." }
+      perk: "Start with Buzzing Volt (see page 102); take half damage from electrical sources." },
+    { key: "7", label: "Gnome professor expelled from a university after replacing the rector with a mechanical replica.",
+      perk: "Start with +1 INT; construct starts with Speech." },
+    { key: "8", label: "Dwarf soldier who built a mechanical arm from the remains of the siege engine that crushed it.",
+      perk: "Start with +2 STR and a mechanical arm." },
+    { key: "9", label: "Molefolk prospector who fled to the surface after leading a goblin king to a worthless mine.",
+      perk: "Start with darkvision; may burrow through earth without tools." },
+    { key: "10", label: "Halfling clockmaker expelled from their guild for using magic to build constructs.",
+      perk: "Start with one Wizard spell of choice (use LUCK as mana)." }
   ],
   warrior: [
     { key: "1", label: "Dwarf priest searching for a holy hammer to save their hometown Stonehall Deep.",
@@ -682,7 +730,15 @@ FLAIL.backgrounds = {
     { key: "5", label: "Human exile from a distant kingdom, seeking to reclaim their lost throne.",
       perk: "Start with +50 coins and a signet ring (+1 CHA)." },
     { key: "6", label: "Halfling gladiator champion from End's Meet who found a map to an ancient arena on a defeated rival.",
-      perk: "Start with a map and +2 CHA." }
+      perk: "Start with a map and +2 CHA." },
+    { key: "7", label: "Human soldier who carried stranger from the battlefield, unknowingly saving a God in disguise.",
+      perk: "Choose a religion (Cleric); may cast a prayer from it once per day." },
+    { key: "8", label: "Half-orc mercenary who mistook 'retreat' for 'charge' and returned with a dragon's head.",
+      perk: "Start with +1 TH vs Dragons." },
+    { key: "9", label: "Elf noble who freed a condemned fencing master in exchange for lessons and a stolen sword.",
+      perk: "Start with a legendary sword of choice (Unique Item)." },
+    { key: "10", label: "Dwarf bodyguard who took an arrow for his king only to discover the assassin was the prince.",
+      perk: "Once per combat, may take a hit meant for a Nearby ally." }
   ],
   wizard: [
     { key: "1", label: "Human apprentice of OooOozey Oozzeborne, mutated after gulping a brew of slime mucus.",
@@ -696,7 +752,15 @@ FLAIL.backgrounds = {
     { key: "5", label: "Human ex-thief who embraced wizardry after stealing a secret spellbook.",
       perk: "May use one Shadow Arcanum (Cutthroat) guild ability per session." },
     { key: "6", label: "Dwarf runesmith seduced by arcane powers, consequently exiled from Frost Beard Mountain.",
-      perk: "Start with an expert Brawler Mauler talent of choice (Warrior); add axes to weapon speciality." }
+      perk: "Start with an expert Brawler Mauler talent of choice (Warrior); add axes to weapon speciality." },
+    { key: "7", label: "Alien creature stranded in a human body after being summoned by an incompetent sorcerer.",
+      perk: "May lose mana instead of hit points when taking damage." },
+    { key: "8", label: "Human stage magician who discovered magic in a spellbook mistaken for a card trick manual.",
+      perk: "Advantage in DEX Saves involving sleight of hand." },
+    { key: "9", label: "Dwarf scholar who carved protective runes into their skull after surviving an arcane experiment.",
+      perk: "May ignore one 6 when spellcasting by permanently losing 1 INT." },
+    { key: "10", label: "Halfling apprentice who fled their master's tower with a stolen spellbook and a grumpy familiar.",
+      perk: "Start with an animal companion of choice (familiar)." }
   ]
 };
 

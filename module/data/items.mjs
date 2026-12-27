@@ -542,7 +542,7 @@ export class FlailBackgroundModel extends foundry.abstract.TypeDataModel {
       grants: new fields.ArrayField(new fields.SchemaField({
         type: new fields.StringField({
           required: true, blank: false, initial: "note",
-          choices: ["item", "attribute", "crossClass", "note"]
+          choices: ["item", "attribute", "crossClass", "uniqueItem", "note"]
         }),
         itemName: new fields.StringField({ blank: true, initial: "" }),
         attrKey: new fields.StringField({ blank: true, initial: "" }),

@@ -66,6 +66,7 @@ export class BackgroundGrantsDialog extends HandlebarsApplicationMixin(Applicati
       case "attribute":  return game.i18n.localize("FLAIL.Background.GrantTypeAttribute");
       case "item":       return game.i18n.localize("FLAIL.Background.GrantTypeItem");
       case "crossClass": return game.i18n.localize("FLAIL.Background.GrantTypeCrossClass");
+      case "uniqueItem": return "Unique Item";
       default:           return game.i18n.localize("FLAIL.Background.GrantTypeNote");
     }
   }
@@ -207,6 +208,33 @@ export class BackgroundGrantsDialog extends HandlebarsApplicationMixin(Applicati
           await actor.createEmbeddedDocuments("Item", [data]);
           return true;
         }
+
+        case "uniqueItem": {
+          // A chooser over the Unique Items compendium. `itemName` is
+          // reused as an optional category filter (e.g. "amulet",
+          // "legendary-weapon", "headgear"), matched against the item's
+          // flags.flail.uniqueCategory. Blank = any unique item.
+          const picked = await BackgroundGrantsDialog.#promptUniqueItemPick(grant.itemName);
+          if (!picked) return false;
+          const data = picked.toObject();
+          delete data._id;
+          if (data.system && "location" in data.system) {
+            const slotIdx = BackgroundGrantsDialog.#findEmptySatchelSlot(actor, data.system.slotsRequired ?? 1);
+            if (slotIdx >= 0) {
+              data.system.location = "satchel";
+              data.system.slotIndex = slotIdx;
+            } else {
+              ui.notifications?.warn(
+                game.i18n.format("FLAIL.Background.SatchelFull", { name: data.name ?? "" })
+              );
+            }
+          }
+          data.flags = data.flags ?? {};
+          data.flags.flail = data.flags.flail ?? {};
+          data.flags.flail.fromBackgroundGrant = true;
+          await actor.createEmbeddedDocuments("Item", [data]);
+          return true;
+        }
       }
     } catch (err) {
       console.error("FLAIL | grant execution failed", grant, err);
@@ -325,6 +353,52 @@ export class BackgroundGrantsDialog extends HandlebarsApplicationMixin(Applicati
           const el = dialog.element.querySelector("[name='itemUuid']");
           return el?.value ?? null;
         }
+      },
+      rejectClose: false
+    });
+    if (!uuid) return null;
+    return await fromUuid(uuid);
+  }
+
+  /**
+   * Chooser for a "uniqueItem" grant. Loads the Unique Items
+   * compendium, optionally narrows by category (matched against
+   * flags.flail.uniqueCategory / the item's tag / name / type), and
+   * prompts a one-off select. Falls back to the full list if the
+   * filter matches nothing. Returns the chosen Item document or null.
+   */
+  static async #promptUniqueItemPick(categoryFilter = "") {
+    const pack = game.packs.get("world.flail-unique-items");
+    if (!pack) {
+      ui.notifications?.warn("FLAIL: the Unique Items compendium wasn't found.");
+      return null;
+    }
+    const docs = await pack.getDocuments();
+    const want = (categoryFilter ?? "").trim().toLowerCase();
+    let pool = docs;
+    if (want) {
+      pool = docs.filter(d => {
+        const cat = (d.getFlag?.("flail", "uniqueCategory") ?? "").toLowerCase();
+        const tag = (d.system?.tag ?? "").toLowerCase();
+        return cat === want || cat.includes(want) || tag === want
+            || (d.name ?? "").toLowerCase().includes(want)
+            || (d.type ?? "").toLowerCase() === want;
+      });
+      if (pool.length === 0) pool = docs; // fall back to the full list
+    }
+    pool = [...pool].sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
+    const options = pool.map(it => `<option value="${it.uuid}">${it.name}</option>`).join("");
+    const html = `
+      <p style="margin-top:0">Choose a Unique Item to add:</p>
+      <select name="uItem" style="width:100%">${options}</select>
+    `;
+    const uuid = await foundry.applications.api.DialogV2.prompt({
+      window: { title: "Choose a Unique Item" },
+      content: html,
+      ok: {
+        label: game.i18n.localize("FLAIL.Background.ApplyConfirm"),
+        callback: (event, button, dialog) =>
+          dialog.element.querySelector("[name='uItem']")?.value ?? null
       },
       rejectClose: false
     });

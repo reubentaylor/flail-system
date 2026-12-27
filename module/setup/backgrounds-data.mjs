@@ -270,8 +270,173 @@ const GRANTS_SEED = {
       description: "Start with an expert Brawler Mauler talent of choice (Mighty Clasp or Crushing Blow — Warrior tree). Drag from the Combat Talents compendium onto your character." },
     { type: "note",
       description: "Add axes to weapon specialty." }
+  ],
+
+  /* --------------------------------------------------------------- */
+  /*  Moar Backstories (Antoine Bauza & Andre Novoa) — entries 7-10  */
+  /*  per class. Extends each class table from d6 to d10. MB1:        */
+  /*  simple grants auto-apply; companions/mounts/familiars and new   */
+  /*  bespoke mechanics are `note` reminders (manual tracking).       */
+  /* --------------------------------------------------------------- */
+
+  // Bard
+  "bard:7": [
+    { type: "note",
+      description: "When Witness Me! triggers, all adversaries must make a Morale save. Apply when Witness Me! fires." }
+  ],
+  "bard:8": [
+    { type: "item", itemName: "Disguise",
+      description: "Start with the Disguise talent (Cutthroat)." },
+    { type: "uniqueItem", itemName: "headgear",
+      description: "Choose a crown (Unique Item) — pick from the chooser." }
+  ],
+  "bard:9": [
+    { type: "item", itemName: "Iron Fist",
+      description: "Start with the Iron Fist combat talent (Warrior)." }
+  ],
+  "bard:10": [
+    { type: "note",
+      description: "May reroll once on the instrument table if the venue, acoustics or audience are of high quality (GM adjudicates)." }
+  ],
+
+  // Bone Whisperer
+  "boneWhisperer:7": [
+    { type: "note",
+      description: "May ask two questions per corpse when using Speak with the Dead." }
+  ],
+  "boneWhisperer:8": [
+    { type: "item", itemName: "Read Languages",
+      description: "Start with the Read Languages talent (Cutthroat)." }
+  ],
+  "boneWhisperer:9": [
+    { type: "note",
+      description: "Start with a mangy skeletal horse that requires neither food nor rest. GM: add it as a mount/companion token." }
+  ],
+  "boneWhisperer:10": [
+    { type: "note",
+      description: "May perform Lay on Hands (Cleric — LUCK save to heal) once per day. Track use manually." }
+  ],
+
+  // Cleric
+  "cleric:7": [
+    { type: "item", itemName: "Sneak Silently",
+      description: "Start with the Sneak Silently talent (Cutthroat)." },
+    { type: "attribute", attrKey: "luck", attrDelta: 1,
+      description: "+1 LUCK." }
+  ],
+  "cleric:8": [
+    { type: "attribute", attrKey: "cha", attrDelta: 1,
+      description: "+1 CHA." },
+    { type: "note",
+      description: "Advantage in CHA saves involving persuasion." }
+  ],
+  "cleric:9": [
+    { type: "note",
+      description: "Once per session, may turn one grub card into three. Track use manually." }
+  ],
+  "cleric:10": [
+    { type: "note",
+      description: "Take two religions of choice (set both via the Religion picker). Each failed prayer increases fumble range by 2 instead of 1." }
+  ],
+
+  // Cutthroat
+  "cutthroat:7": [
+    { type: "note",
+      description: "Advantage in DEX saves to squeeze through narrow openings." }
+  ],
+  "cutthroat:8": [
+    { type: "item", itemName: "Appraise",
+      description: "Start with the Appraise talent (Cutthroat)." },
+    { type: "uniqueItem", itemName: "amulet",
+      description: "Choose a random amulet (Unique Item) — pick from the chooser." }
+  ],
+  "cutthroat:9": [
+    { type: "note",
+      description: "Immune to poison." }
+  ],
+  "cutthroat:10": [
+    { type: "attribute", attrKey: "int", attrDelta: 1,
+      description: "+1 INT." }
+  ],
+
+  // Druid
+  "druid:7": [
+    { type: "note",
+      description: "Start with two animal companions instead of one. Record both on the sheet (second tracked manually in MB1)." }
+  ],
+  "druid:8": [
+    { type: "note",
+      description: "May only shapeshift at night; gain +2 DMG while in beast shape." }
+  ],
+  "druid:9": [
+    { type: "note",
+      description: "May release a swarm once per day — treat as summoning an ally Locust Swarm. Track use manually." }
+  ],
+  "druid:10": [
+    { type: "note",
+      description: "May climb steep rock faces without tools or rolling." }
+  ],
+
+  // Tinkerer
+  "tinkerer:7": [
+    { type: "attribute", attrKey: "int", attrDelta: 1,
+      description: "+1 INT." },
+    { type: "note",
+      description: "Your construct starts with Speech." }
+  ],
+  "tinkerer:8": [
+    { type: "attribute", attrKey: "str", attrDelta: 2,
+      description: "+2 STR." },
+    { type: "note",
+      description: "Start with a mechanical arm (define with the GM)." }
+  ],
+  "tinkerer:9": [
+    { type: "note",
+      description: "Start with darkvision; may burrow through earth without tools." }
+  ],
+  "tinkerer:10": [
+    { type: "crossClass", crossClassSource: "wizard", crossClassType: "spell",
+      description: "Choose one Wizard spell." },
+    { type: "note",
+      description: "Cast that Wizard spell using LUCK as mana." }
+  ],
+
+  // Warrior
+  "warrior:7": [
+    { type: "note",
+      description: "Choose a religion (Cleric); may cast a prayer from it once per day. Track use manually." }
+  ],
+  "warrior:8": [
+    { type: "note",
+      description: "+1 TH vs Dragons (add one die when attacking Dragons)." }
+  ],
+  "warrior:9": [
+    { type: "uniqueItem", itemName: "legendary-weapon",
+      description: "Choose a legendary sword (Unique Item) — pick from the chooser." }
+  ],
+  "warrior:10": [
+    { type: "note",
+      description: "Once per combat, may take a hit meant for a Nearby ally. Track use manually." }
+  ],
+
+  // Wizard
+  "wizard:7": [
+    { type: "note",
+      description: "May lose mana instead of hit points when taking damage." }
+  ],
+  "wizard:8": [
+    { type: "note",
+      description: "Advantage in DEX saves involving sleight of hand." }
+  ],
+  "wizard:9": [
+    { type: "note",
+      description: "May ignore one 6 when spellcasting by permanently losing 1 INT." }
+  ],
+  "wizard:10": [
+    { type: "note",
+      description: "Start with an animal companion of choice (familiar). Record it on the sheet." }
   ]
-  // All 48 backgrounds now have seed grants (Custom Background remains
+  // All 80 backgrounds now have seed grants (Custom Background remains
   // empty — homebrewers define their own via the item sheet editor).
 };
 
