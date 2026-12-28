@@ -488,10 +488,16 @@ async function onApplyCondition(btn) {
   }
   const data = source.toObject();
   delete data._id;
+  const condType = (data.system?.conditionType ?? data.name ?? "").toLowerCase();
+  let applied = 0, immune = 0;
   for (const t of targets) {
+    const immunities = t.getFlag?.("flail", "immunities") ?? [];
+    if (condType && immunities.includes(condType)) { immune++; continue; }
     await t.createEmbeddedDocuments("Item", [data]);
+    applied++;
   }
-  ui.notifications?.info(`FLAIL: applied ${name} to ${targets.length} target(s).`);
+  if (immune > 0) ui.notifications?.info(`FLAIL: ${immune} target(s) immune to ${name}.`);
+  if (applied > 0) ui.notifications?.info(`FLAIL: applied ${name} to ${applied} target(s).`);
 }
 
 async function onSuppressCondition(btn) {

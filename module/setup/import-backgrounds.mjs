@@ -16,7 +16,7 @@ import { buildBackgroundsData } from "./backgrounds-data.mjs";
  *       note (that name is a tree label, not an item — the expert
  *       talents in the tree are "Mighty Clasp" and "Crushing Blow").
  */
-export const BACKGROUNDS_VERSION = 5;
+export const BACKGROUNDS_VERSION = 6;
 
 const VERSION_SETTING = "backgroundsVersion";
 const PACK_NAME  = "flail-backgrounds";

@@ -148,6 +148,25 @@ export class FlailActor extends Actor {
       if (thBonus > 0) pool += thBonus;
     }
 
+    // +TH vs a creature type (e.g. Warrior "mercenary" background: +1 TH vs
+    // Dragons). The attacker carries flags.flail.thBonusVsType = { dragon: 1 };
+    // add the bonus when a currently-declared target's creatureType matches.
+    const vsTypeMap = this.getFlag?.("flail", "thBonusVsType") ?? null;
+    if (vsTypeMap && Object.keys(vsTypeMap).length > 0) {
+      const vsTargets = game.user?.targets;
+      if (vsTargets && vsTargets.size > 0) {
+        let bonus = 0;
+        for (const token of vsTargets) {
+          const ctype = (token.actor?.system?.creatureType ?? "").toLowerCase();
+          if (!ctype) continue;
+          for (const [key, n] of Object.entries(vsTypeMap)) {
+            if (ctype.includes(String(key).toLowerCase())) bonus = Math.max(bonus, Number(n) || 0);
+          }
+        }
+        if (bonus > 0) pool += bonus;
+      }
+    }
+
     // Exhausted stacks add disadvantage to To Hit (physical task).
     // Stacks fold into the existing advantage parameter — the dice
     // helper caps the net at three dice in either direction.
@@ -574,6 +593,12 @@ export class FlailActor extends Actor {
    * @returns {Promise<Item>}
    */
   async addCondition(conditionType, { zone = "satchel", slotIndex = 0 } = {}) {
+    // Immunity (e.g. Cutthroat "poison-taster" background → immune to poison).
+    const immunities = this.getFlag?.("flail", "immunities") ?? [];
+    if (immunities.includes(String(conditionType).toLowerCase())) {
+      ui.notifications?.info(`FLAIL: ${this.name} is immune to ${conditionType}.`);
+      return null;
+    }
     const data = {
       name: game.i18n.localize(`FLAIL.Condition.${conditionType.charAt(0).toUpperCase()}${conditionType.slice(1)}`) || conditionType,
       type: "condition",

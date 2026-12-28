@@ -67,6 +67,7 @@ export class BackgroundGrantsDialog extends HandlebarsApplicationMixin(Applicati
       case "item":       return game.i18n.localize("FLAIL.Background.GrantTypeItem");
       case "crossClass": return game.i18n.localize("FLAIL.Background.GrantTypeCrossClass");
       case "uniqueItem": return "Unique Item";
+      case "flag":       return "Trait";
       default:           return game.i18n.localize("FLAIL.Background.GrantTypeNote");
     }
   }
@@ -234,6 +235,33 @@ export class BackgroundGrantsDialog extends HandlebarsApplicationMixin(Applicati
           data.flags.flail.fromBackgroundGrant = true;
           await actor.createEmbeddedDocuments("Item", [data]);
           return true;
+        }
+
+        case "flag": {
+          // A passive trait recorded as a character flag the engines read.
+          // `itemName` is a small spec string:
+          //   "immune:<conditionType>"      → add to flags.flail.immunities
+          //   "thVsType:<creatureType>:<n>" → set flags.flail.thBonusVsType[type] = n
+          const spec = (grant.itemName ?? "").trim();
+          if (spec.startsWith("immune:")) {
+            const cond = spec.slice("immune:".length).toLowerCase();
+            const cur = new Set(actor.getFlag("flail", "immunities") ?? []);
+            cur.add(cond);
+            await actor.setFlag("flail", "immunities", [...cur]);
+            return true;
+          }
+          if (spec.startsWith("thVsType:")) {
+            const parts = spec.split(":");
+            const typeKey = (parts[1] ?? "").toLowerCase();
+            const n = Number(parts[2]) || 1;
+            if (!typeKey) return false;
+            const map = { ...(actor.getFlag("flail", "thBonusVsType") ?? {}) };
+            map[typeKey] = n;
+            await actor.setFlag("flail", "thBonusVsType", map);
+            return true;
+          }
+          ui.notifications?.warn(`FLAIL: unrecognised trait grant "${spec}".`);
+          return false;
         }
       }
     } catch (err) {

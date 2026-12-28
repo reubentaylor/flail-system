@@ -351,8 +351,8 @@ const GRANTS_SEED = {
       description: "Choose a random amulet (Unique Item) — pick from the chooser." }
   ],
   "cutthroat:9": [
-    { type: "note",
-      description: "Immune to poison." }
+    { type: "flag", itemName: "immune:poisoned",
+      description: "Immune to poison — the Poisoned condition will not be applied to you." }
   ],
   "cutthroat:10": [
     { type: "attribute", attrKey: "int", attrDelta: 1,
@@ -407,8 +407,8 @@ const GRANTS_SEED = {
       description: "Choose a religion (Cleric); may cast a prayer from it once per day. Track use manually." }
   ],
   "warrior:8": [
-    { type: "note",
-      description: "+1 TH vs Dragons (add one die when attacking Dragons)." }
+    { type: "flag", itemName: "thVsType:dragon:1",
+      description: "+1 TH vs Dragons — adds a die when a declared target's creature type is Dragon." }
   ],
   "warrior:9": [
     { type: "uniqueItem", itemName: "legendary-weapon",
